@@ -402,7 +402,6 @@ function ConsultaBlock({ consulta }) {
 const SOPHIA_URL = 'https://app.icarticular.cl/?asistente=sophia'
 
 export default function PacientesApp() {
-  const [sophia, setSophia] = useState(false)
   const [query, setQuery]                 = useState('')
   const [consultas, setConsultas]         = useState([])
   const [followUp, setFollowUp]           = useState('')
@@ -513,27 +512,11 @@ export default function PacientesApp() {
               Basado en evidencia científica real
             </div>
           </div>
-          <button
-            onClick={() => setSophia(true)}
-            style={{
-              marginLeft: 'auto',
-              padding: '.45rem .95rem',
-              border: 'none',
-              borderRadius: 20,
-              background: 'linear-gradient(135deg, #2D6A4F, #52B788)',
-              color: 'white',
-              fontSize: '.82rem',
-              fontWeight: 700,
-              cursor: 'pointer',
-              boxShadow: '0 3px 10px rgba(45,106,79,.25)',
-            }}
-          >
-            🎙️ Habla con Sophia
-          </button>
           {hasStarted && (
             <button
               onClick={() => { setConsultas([]); setHasStarted(false); setQuery('') }}
               style={{
+                marginLeft: 'auto',
                 padding: '.4rem .9rem',
                 border: '1.5px solid #b7dfc9',
                 borderRadius: 20,
@@ -550,31 +533,20 @@ export default function PacientesApp() {
         </div>
       </header>
 
-      {sophia && (
-        <div role="dialog" aria-label="Sophia, asistente de evidencia" style={{
-          position: 'fixed', inset: 0, zIndex: 200, background: 'rgba(15,41,30,.55)',
-          display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 12,
-        }}>
-          <div style={{
-            position: 'relative', width: '100%', maxWidth: 560, height: 'min(92vh, 820px)',
-            background: 'white', borderRadius: 18, overflow: 'hidden', boxShadow: '0 12px 40px rgba(0,0,0,.3)',
-          }}>
-            <button onClick={() => setSophia(false)} aria-label="Cerrar Sophia" style={{
-              position: 'absolute', top: 8, right: 8, zIndex: 1, width: 34, height: 34, borderRadius: 17,
-              border: 'none', background: 'rgba(255,255,255,.92)', color: '#1a3a2a', fontSize: '1.1rem',
-              cursor: 'pointer', boxShadow: '0 2px 8px rgba(0,0,0,.15)',
-            }}>✕</button>
-            <iframe
-              title="Sophia"
-              src={SOPHIA_URL}
-              allow="microphone; autoplay"
-              style={{ width: '100%', height: '100%', border: 0 }}
-            />
-          </div>
-        </div>
-      )}
-
       <main style={{ maxWidth: 720, margin: '0 auto', padding: '0 16px 120px' }}>
+
+        {/* Sophia: presente al entrar a Aprende */}
+        <section aria-label="Sophia, asistente de evidencia" style={{
+          marginTop: 16, height: 'min(78vh, 760px)', borderRadius: 18, overflow: 'hidden',
+          background: 'white', boxShadow: '0 6px 24px rgba(45,106,79,.15)',
+        }}>
+          <iframe
+            title="Sophia"
+            src={SOPHIA_URL}
+            allow="microphone; autoplay"
+            style={{ width: '100%', height: '100%', border: 0 }}
+          />
+        </section>
 
         {!hasStarted && (
           <div style={{ paddingTop: 48, textAlign: 'center' }}>
