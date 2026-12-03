@@ -399,7 +399,7 @@ function ConsultaBlock({ consulta }) {
   )
 }
 // Sophia, la asistente de voz que explica la evidencia (sola, sin datos del paciente)
-const SOPHIA_URL = 'https://app.icarticular.cl/?asistente=sophia'
+const SOPHIA_URL = 'https://app.icarticular.cl/?asistente=sophia&marca=aprende'
 
 export default function PacientesApp() {
   const [query, setQuery]                 = useState('')
@@ -537,8 +537,7 @@ export default function PacientesApp() {
 
         {/* Sophia: presente al entrar a Aprende */}
         <section aria-label="Sophia, asistente de evidencia" style={{
-          marginTop: 16, height: 'min(78vh, 760px)', borderRadius: 18, overflow: 'hidden',
-          background: 'white', boxShadow: '0 6px 24px rgba(45,106,79,.15)',
+          margin: '0 -16px', height: 'calc(100svh - 90px)',
         }}>
           <iframe
             title="Sophia"
